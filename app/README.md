@@ -223,6 +223,9 @@ Documentos\XSD Easy\MiProyecto\
   http://java.sun.com/xml/ns/jaxb (javax) y 3.x/4.x https://jakarta.ee/xml/ns/jaxb (jakarta).
 - El bindings.xjb se genera con un `<jxb:bindings schemaLocation="X.xsd" node="/xs:schema">` y su `<jxb:package>`
   por cada XSD con paquete. Los XSD con el mismo espacio de nombres comparten paquete (xjc no admite dos).
+- El bindings.xjb se ve y se edita en el paso 3 (Generar con XJC), junto a las opciones. La opcion "Clases serializables"
+  le anade un `<jxb:globalBindings><jxb:serializable uid="1"/></jxb:globalBindings>` y todas las clases implementan
+  java.io.Serializable; con el bindings.xjb editado a mano la opcion no lo toca. Se guarda en jaxb.json ("serializable").
 - xjc se ejecuta en una carpeta temporal con copias de los XSD y el bindings.xjb (asi los schemaLocation son
   nombres de archivo), que se borra al terminar.
 - "Generar en jaxb/" crea jaxb\<XSD principal>_<fecha>_<hora> (o el nombre que escribas). Si xjc falla, no deja carpeta.
