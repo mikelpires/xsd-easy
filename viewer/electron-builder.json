@@ -1,0 +1,47 @@
+{
+  "appId": "com.xsdeasy.viewer",
+  "productName": "XSD Easy Viewer",
+  "files": [
+    "main.js",
+    "splash.html",
+    "preload.js",
+    "viewer.html",
+    "build/icon.ico"
+  ],
+  "directories": {
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "win": {
+    "target": [
+      "portable",
+      "nsis"
+    ],
+    "icon": "build/icon.ico"
+  },
+  "portable": {
+    "splashImage": "build/splash.bmp",
+    "artifactName": "XSD-Easy-Viewer-${version}-Portable.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "XSD Easy Viewer",
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "license": "build/EULA.txt",
+    "include": "build/installer.nsh",
+    "artifactName": "XSD-Easy-Viewer-${version}-Setup.${ext}"
+  },
+  "compression": "maximum",
+  "extraFiles": [
+    {
+      "from": "build/EULA.txt",
+      "to": "EULA.txt"
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Mikel Pires Goni"
+}

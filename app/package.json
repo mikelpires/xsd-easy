@@ -1,0 +1,18 @@
+{
+  "name": "xsd-easy",
+  "productName": "XSD Easy",
+  "version": "1.4.1",
+  "description": "XSD Easy",
+  "author": "Mikel Pires Goni <>",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "SEE LICENSE IN EULA.txt"
+}

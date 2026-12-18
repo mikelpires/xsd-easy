@@ -1,0 +1,49 @@
+{
+  "appId": "com.xsdeasy.app",
+  "productName": "XSD Easy",
+  "files": [
+    "main.js",
+    "splash.html",
+    "preload.js",
+    "workspace.js",
+    "jaxb.js",
+    "index.html",
+    "style.css",
+    "script.js",
+    "assets/**/*"
+  ],
+  "directories": {
+    "output": "dist",
+    "buildResources": "build"
+  },
+  "win": {
+    "target": [
+      "portable",
+      "nsis"
+    ],
+    "icon": "build/icon.ico"
+  },
+  "portable": {
+    "splashImage": "build/splash.bmp",
+    "artifactName": "XSD-Easy-${version}-Portable.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "installerIcon": "build/icon.ico",
+    "uninstallerIcon": "build/icon.ico",
+    "license": "build/EULA.txt",
+    "include": "build/installer.nsh",
+    "artifactName": "XSD-Easy-${version}-Setup.${ext}"
+  },
+  "compression": "maximum",
+  "extraFiles": [
+    {
+      "from": "build/EULA.txt",
+      "to": "EULA.txt"
+    }
+  ],
+  "copyright": "Copyright (c) 2026 Mikel Pires Goni"
+}

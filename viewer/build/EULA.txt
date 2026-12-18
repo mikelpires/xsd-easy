@@ -1,0 +1,56 @@
+﻿CONTRATO DE LICENCIA DE USUARIO FINAL (EULA)
+XSD Easy Viewer
+
+Titular: Mikel Pires Goñi
+Versión del contrato: 1.2 · Fecha: 21 de octubre de 2026
+
+LEE ESTE CONTRATO ANTES DE INSTALAR O USAR XSD EASY VIEWER. AL INSTALAR, COPIAR O USAR EL SOFTWARE ACEPTAS ESTAS CONDICIONES. SI NO LAS ACEPTAS, NO LO INSTALES NI LO USES.
+
+1. OBJETO
+Este contrato regula el uso de XSD Easy Viewer (en adelante, "el Software"): la aplicación de escritorio para ver esquemas XSD y servicios WSDL (diagrama, detalle de campos y operaciones, resumen exportable a PDF y HTML, y validación de XML), en su versión instalable y portable, así como sus actualizaciones y la documentación que lo acompaña.
+
+2. LICENCIA GRATUITA
+El titular te concede, de forma gratuita, una licencia de uso no exclusiva, intransferible y revocable para instalar y usar el Software en tantos equipos como necesites, tanto para fines personales como profesionales, incluido su uso dentro de empresas y organizaciones. La licencia no supone la venta del Software ni de ninguna copia.
+
+3. RESTRICCIONES
+Salvo autorización previa y por escrito del titular, no puedes:
+a) vender, alquilar, prestar, sublicenciar ni distribuir el Software, ni publicarlo o ponerlo a disposición de terceros (por ejemplo, en webs, repositorios o servicios en la nube);
+b) modificar, traducir, adaptar ni crear obras derivadas del Software;
+c) descompilar, desensamblar ni aplicar ingeniería inversa al Software, salvo en los casos y con los límites que permite expresamente el artículo 100 de la Ley de Propiedad Intelectual;
+d) ofrecer el Software o sus funciones como servicio a terceros;
+e) eliminar o alterar los avisos de autoría, de propiedad intelectual o de esta licencia;
+f) usar los nombres "XSD Easy" o "XSD Easy Viewer", su logotipo o el nombre del titular para promocionar productos o servicios sin su permiso.
+
+4. PROPIEDAD INTELECTUAL
+El Software es propiedad de Mikel Pires Goñi y está protegido por el Texto Refundido de la Ley de Propiedad Intelectual (Real Decreto Legislativo 1/1996) y por los tratados internacionales aplicables. El titular conserva todos los derechos que este contrato no te concede expresamente.
+
+5. TUS ARCHIVOS Y LO QUE EXPORTAS
+El Software abre y procesa los archivos (XSD, WSDL y XML) en tu propio equipo y no los envía a ningún servidor del titular. Puede cargar recursos públicos de terceros, como tipografías.
+Tus archivos y lo que exportes con el Software (resúmenes en PDF o HTML y demás) son tuyos. Eres el único responsable de su contenido, de su uso y de cumplir la normativa aplicable a los datos que contengan, incluida la de protección de datos personales (Reglamento (UE) 2016/679 y Ley Orgánica 3/2018).
+
+6. SIN GARANTÍA
+El Software se proporciona "TAL CUAL" y "SEGÚN DISPONIBILIDAD", sin garantías de ningún tipo, expresas o implícitas, incluidas las de comerciabilidad, idoneidad para un fin concreto, exactitud o ausencia de errores. En particular:
+a) los diagramas, los detalles, los resúmenes y las validaciones que muestra o exporta pueden contener errores u omisiones o no reflejar todas las construcciones de XSD y WSDL;
+b) el Validador XML no sustituye a un validador XSD completo ni a las validaciones de los organismos o sistemas de destino.
+Debes revisar los resultados antes de usarlos en desarrollos, en producción o en presentaciones ante administraciones públicas u otros terceros.
+
+7. LIMITACIÓN DE RESPONSABILIDAD
+En la máxima medida permitida por la ley, el titular no será responsable de daños directos o indirectos, lucro cesante, pérdida o corrupción de datos, interrupción de la actividad, sanciones, recargos ni de cualquier otro perjuicio derivado del uso o de la imposibilidad de usar el Software o sus resultados.
+Nada de lo dispuesto en este contrato excluye ni limita la responsabilidad que no pueda excluirse conforme a la ley, como la derivada de dolo o culpa grave, ni los derechos irrenunciables que la normativa de consumidores y usuarios reconozca a quien tenga esa condición.
+
+8. ACTUALIZACIONES Y SOPORTE
+El titular puede publicar actualizaciones, cambiar o retirar funciones o dejar de mantener el Software en cualquier momento, sin obligación de prestar soporte técnico. Las actualizaciones que recibas se rigen por este contrato o por la versión que las acompañe.
+
+9. SOFTWARE DE TERCEROS
+El Software incluye componentes de terceros (como Electron y Chromium) que se rigen por sus propias licencias, distribuidas junto con el programa. Este contrato no limita los derechos que esas licencias te concedan sobre dichos componentes.
+
+10. DURACIÓN Y TERMINACIÓN
+Esta licencia está en vigor mientras uses el Software. Termina automáticamente, sin necesidad de aviso, si incumples cualquiera de sus condiciones. El titular también puede revocarla en cualquier momento. Al terminar, debes dejar de usar el Software y eliminar todas sus copias. Las cláusulas 4, 5, 6, 7 y 11 siguen vigentes tras la terminación.
+
+11. LEY APLICABLE Y JURISDICCIÓN
+Este contrato se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales del domicilio del titular, salvo que seas consumidor, en cuyo caso serán competentes los de tu domicilio conforme a la ley.
+
+12. DISPOSICIONES FINALES
+Si alguna cláusula se declara nula o inaplicable, el resto seguirá en vigor. Que el titular no ejerza un derecho no implica que renuncie a él. Este contrato es el acuerdo completo entre las partes sobre el Software.
+
+© 2026 Mikel Pires Goñi. Todos los derechos reservados.

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XSD Easy</title>
+<meta name="description" content="Free Windows app: view your XSD as a diagram, compare schemas, turn them into SQL tables, generate and validate XML and create Java classes with JAXB. All on your computer.">
+<link rel="canonical" href="https://xsd-easy.com/en/">
+<link rel="alternate" hreflang="es" href="https://xsd-easy.com/">
+<link rel="alternate" hreflang="en" href="https://xsd-easy.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://xsd-easy.com/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Mikel Pires Go&#xf1;i">
+<meta name="theme-color" content="#121a27">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="XSD Easy">
+<meta property="og:title" content="XSD Easy">
+<meta property="og:description" content="Free Windows app: view your XSD as a diagram, compare schemas, turn them into SQL tables, generate and validate XML and create Java classes with JAXB. All on your computer.">
+<meta property="og:url" content="https://xsd-easy.com/en/">
+<meta property="og:image" content="https://xsd-easy.com/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XSD Easy">
+<meta name="twitter:description" content="Free Windows app: view your XSD as a diagram, compare schemas, turn them into SQL tables, generate and validate XML and create Java classes with JAXB. All on your computer.">
+<meta name="twitter:image" content="https://xsd-easy.com/img/og-en.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" href="/img/viewer-en.webp" fetchpriority="high">
+<link rel="stylesheet" href="/style.css?v=1.4.1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XSD Easy","url":"https://xsd-easy.com/en/","applicationCategory":"DeveloperApplication","applicationSubCategory":"XML Schema tools","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.4.1","inLanguage":["es","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://downloads.xsd-easy.com/XSD-Easy-1.4.1-Setup.exe","installUrl":"https://downloads.xsd-easy.com/XSD-Easy-1.4.1-Setup.exe","fileSize":"75MB","description":"Free Windows app: view your XSD as a diagram, compare schemas, turn them into SQL tables, generate and validate XML and create Java classes with JAXB. All on your computer.","featureList":["XSD Diagram: Look at any XSD, or a WSDL, as a diagram or as a tree, and understand its structure at a glance.","XSD Comparer: Compare two versions of an XSD and find out what changed between them.","ER Designer: Turn an XSD into a table model ready for your database.","SQL Diagram: Draw the tables and relations of a database from its CREATE TABLE statements.","XML Generator: Create XML files that follow the XSD, for testing or with your real data.","XML Validator: Check whether your XML files follow their XSD, and see where and why they fail.","JAXB Generator: Generate the Java classes of your XSD without fighting the command line."],"screenshot":["https://xsd-easy.com/img/fs_xsdview-en.webp","https://xsd-easy.com/img/fs_cmp-en.webp","https://xsd-easy.com/img/fs_er-en.webp","https://xsd-easy.com/img/fs_sqldiag-en.webp","https://xsd-easy.com/img/xmlrules-en.webp","https://xsd-easy.com/img/val-en.webp","https://xsd-easy.com/img/jaxb-en.webp"],"image":"https://xsd-easy.com/img/og-en.png","author":{"@type":"Person","name":"Mikel Pires Go\u00f1i"},"publisher":{"@type":"Person","name":"Mikel Pires Go\u00f1i"},"license":"https://xsd-easy.com/en/license/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XSD Easy Viewer","url":"https://xsd-easy.com/en/","applicationCategory":"DeveloperApplication","applicationSubCategory":"XML Schema tools","operatingSystem":"Windows 10, Windows 11","softwareVersion":"1.4.1","inLanguage":["es","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://downloads.xsd-easy.com/XSD-Easy-Viewer-1.4.1-Setup.exe","installUrl":"https://downloads.xsd-easy.com/XSD-Easy-Viewer-1.4.1-Setup.exe","fileSize":"75MB","description":"Only the XSD and WSDL viewer, lighter. Opens each file in its own window.","screenshot":["https://xsd-easy.com/img/viewer-en.webp"],"image":"https://xsd-easy.com/img/og-en.png","author":{"@type":"Person","name":"Mikel Pires Go\u00f1i"},"publisher":{"@type":"Person","name":"Mikel Pires Go\u00f1i"},"license":"https://xsd-easy.com/en/license/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is XSD Easy?","acceptedAnswer":{"@type":"Answer","text":"A free desktop application for Windows with seven tools to work with XSD schemas: view them as a diagram, compare them, turn them into SQL tables, generate and validate XML, and create Java classes with JAXB."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. XSD Easy and XSD Easy Viewer are free for personal and professional use, including inside companies. The terms are in the license agreement."}},{"@type":"Question","name":"Are my files uploaded to any server?","acceptedAnswer":{"@type":"Answer","text":"No. Your XSD, your data and everything you generate are processed on your computer. The app needs no account and no connection to work."}},{"@type":"Question","name":"How do I turn an XSD into SQL tables?","acceptedAnswer":{"@type":"Answer","text":"With the ER Designer: load the XSD, choose a few simple rules, adjust the design if you want and download the CREATE TABLE statements for SQL Server or Oracle."}},{"@type":"Question","name":"Can I generate test XML from an XSD?","acceptedAnswer":{"@type":"Answer","text":"Yes. The XML Generator creates one or many XML files that follow the XSD, with made-up values or the ones you set, and also from the data of your database. Every XML is validated before you download it."}},{"@type":"Question","name":"Where is my work saved?","acceptedAnswer":{"@type":"Answer","text":"In a workspace: a regular folder on your computer with your XSD, the SQL, designs, mappings, XML and generated Java classes. Every change is saved automatically, you can have one per project and open recent ones when the app starts."}},{"@type":"Question","name":"What is the difference between the installer and the portable version?","acceptedAnswer":{"@type":"Answer","text":"The installer integrates with Windows: shortcuts, uninstall and \"Open with\u2026\" for .xsd files. The portable version is a single .exe you run from any folder or USB stick, with nothing to install."}},{"@type":"Question","name":"What do I need to generate Java classes?","acceptedAnswer":{"@type":"Answer","text":"A JDK or a JAXB installation that includes XJC. XSD Easy prepares the bindings.xjb and runs XJC for you."}},{"@type":"Question","name":"Does it run on Mac or Linux?","acceptedAnswer":{"@type":"Answer","text":"For now only on Windows 10 and 11, 64-bit."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"XSD Easy","url":"https://xsd-easy.com/","inLanguage":"en"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="XSD Easy"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0e6a72"/><path d="M11 9.5 5.5 16 11 22.5M21 9.5 26.5 16 21 22.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.2 7.5 13.8 24.5" stroke="#f2b705" stroke-width="2.6" stroke-linecap="round"/></svg><span>xsd</span><span class="tag">EASY</span></a>
+    <nav aria-label="Sections"><a href="#herramientas">Tools</a><a href="#viewer">Viewer</a><a href="#descargar">Download</a><a href="#preguntas">FAQ</a><a href="#contribuir">Contribute</a></nav>
+    <div class="lang" role="group" aria-label="Language"><a href="/" hreflang="es" lang="es" data-lang="es">ES</a><a href="/en/" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a></div>
+    <a class="btn primary" href="#descargar">Download</a>
+  </div>
+</header>
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow mono">&lt;xs:schema&gt; &middot; version <b>1.4.1</b> &#xb7; Windows 10 and 11 &#xb7; free</p>
+      <h1>Your XSD, made <em>easy</em>.</h1>
+      <p class="lead">XSD Easy is a free desktop app with seven tools to view, compare, turn into SQL tables, generate and validate XML and create Java classes from your XSD schemas. Everything happens on your computer, and your work stays saved in its own workspace.</p>
+      <div class="ctas"><a class="btn primary" href="#descargar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7.5 17h5M10 13.5V17"/></svg><span>Free download</span><span class="os">Windows</span></a><a class="btn ghost" href="#herramientas">See what it does</a></div>
+      <ul class="pipes" aria-label="The seven tools"><li><i>XSD</i><em></em><i>Diagram</i></li><li><i>XSD A</i><span>vs</span><i>XSD B</i></li><li><i>XSD</i><em></em><i>ER-SQL</i></li><li><i>ER-SQL</i><em></em><i>Diagram</i></li><li><i>XSD</i><em></em><i>XML</i></li><li><i>XML</i><span>vs</span><i>XSD</i></li><li><i>XSD</i><em></em><i>JAVA</i></li></ul>
+    </div>
+    <div class="shot"><div class="bar"><i></i><i></i><i></i><span>pedido_demo.xsd &middot; XSD Easy</span></div><img src="/img/viewer-en.webp" alt="The XSD Easy viewer with the diagram of an orders XSD and the detail of the NIF field" width="1400" height="875" fetchpriority="high" decoding="async"></div>
+  </div>
+</section>
+<section class="block" id="herramientas" aria-labelledby="h-tools">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">Tools</span><h2 id="h-tools">Seven tools, one XSD</h2><p>Load your schemas into your workspace once and move from one tool to the next. Each one guides you step by step, and the tutorials show you how to use it with example data.</p></div>
+    <div class="tools">
+      <div class="tlist" role="tablist" aria-label="Tools">
+        <button type="button" class="tbtn" role="tab" id="tab-xsd" aria-controls="tp-xsd" aria-selected="true"><span class="dot" aria-hidden="true">1</span><span class="card"><b>XSD Diagram</b><small><i>XSD</i><em></em><i>Diagram</i></small></span></button>
+        <button type="button" class="tbtn" role="tab" id="tab-cmp" aria-controls="tp-cmp" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true">2</span><span class="card"><b>XSD Comparer</b><small><i>XSD A</i><span>vs</span><i>XSD B</i></small></span></button>
+        <button type="button" class="tbtn" role="tab" id="tab-er" aria-controls="tp-er" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true">3</span><span class="card"><b>ER Designer</b><small><i>XSD</i><em></em><i>ER-SQL</i></small></span></button>
+        <button type="button" class="tbtn" role="tab" id="tab-sql" aria-controls="tp-sql" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true">4</span><span class="card"><b>SQL Diagram</b><small><i>ER-SQL</i><em></em><i>Diagram</i></small></span></button>
+        <button type="button" class="tbtn" role="tab" id="tab-xml" aria-controls="tp-xml" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true">5</span><span class="card"><b>XML Generator</b><small><i>XSD</i><em></em><i>XML</i></small></span></button>
+        <button type="button" class="tbtn" role="tab" id="tab-val" aria-controls="tp-val" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true">6</span><span class="card"><b>XML Validator</b><small><i>XML</i><span>vs</span><i>XSD</i></small></span></button>
+        <button type="button" class="tbtn" role="tab" id="tab-jaxb" aria-controls="tp-jaxb" aria-selected="false" tabindex="-1"><span class="dot" aria-hidden="true">7</span><span class="card"><b>JAXB Generator</b><small><i>XSD</i><em></em><i>JAVA</i></small></span></button>
+      </div>
+      <div class="tviews">
+        <article class="tview" role="tabpanel" id="tp-xsd" aria-labelledby="tab-xsd">
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span>XSD Easy &middot; XSD Diagram</span></div><img class="zoomable" src="/img/fs_xsdview-en.webp" alt="Screenshot of XSD Diagram in XSD Easy" width="1400" height="875" loading="lazy" decoding="async"></div>
+          <div class="tdesc"><h3>XSD Diagram</h3><p>Look at any XSD, or a WSDL, as a diagram or as a tree, and understand its structure at a glance.</p><ul><li>The detail of every field, one click away</li><li>Search, filters and full screen</li><li>Summary in PDF or HTML and a drawing for Excalidraw</li></ul></div>
+        </article>
+        <article class="tview" role="tabpanel" id="tp-cmp" aria-labelledby="tab-cmp" hidden>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span>XSD Easy &middot; XSD Comparer</span></div><img class="zoomable" src="/img/fs_cmp-en.webp" alt="Screenshot of XSD Comparer in XSD Easy" width="1400" height="875" loading="lazy" decoding="async"></div>
+          <div class="tdesc"><h3>XSD Comparer</h3><p>Compare two versions of an XSD and find out what changed between them.</p><ul><li>What was added, removed, changed or moved</li><li>As a tree or side by side, with the before and after</li><li>Summary of differences in PDF or HTML</li></ul></div>
+        </article>
+        <article class="tview" role="tabpanel" id="tp-er" aria-labelledby="tab-er" hidden>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span>XSD Easy &middot; ER Designer</span></div><img class="zoomable" src="/img/fs_er-en.webp" alt="Screenshot of ER Designer in XSD Easy" width="1400" height="875" loading="lazy" decoding="async"></div>
+          <div class="tdesc"><h3>ER Designer</h3><p>Turn an XSD into a table model ready for your database.</p><ul><li>A few simple rules decide how the tables turn out</li><li>Adjust it by hand and extend it with tables of your own</li><li>SQL for SQL Server or Oracle, summary in PDF or HTML and Excalidraw</li></ul></div>
+        </article>
+        <article class="tview" role="tabpanel" id="tp-sql" aria-labelledby="tab-sql" hidden>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span>XSD Easy &middot; SQL Diagram</span></div><img class="zoomable" src="/img/fs_sqldiag-en.webp" alt="Screenshot of SQL Diagram in XSD Easy" width="1400" height="875" loading="lazy" decoding="async"></div>
+          <div class="tdesc"><h3>SQL Diagram</h3><p>Draw the tables and relations of a database from its CREATE TABLE statements.</p><ul><li>Interactive diagram with keys and types</li><li>From your database or from the ER Designer</li><li>Summary in PDF or HTML and a drawing for Excalidraw</li></ul></div>
+        </article>
+        <article class="tview" role="tabpanel" id="tp-xml" aria-labelledby="tab-xml" hidden>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span>XSD Easy &middot; XML Generator</span></div><img class="zoomable" src="/img/xmlrules-en.webp" alt="Screenshot of XML Generator in XSD Easy" width="1400" height="875" loading="lazy" decoding="async"></div>
+          <div class="tdesc"><h3>XML Generator</h3><p>Create XML files that follow the XSD, for testing or with your real data.</p><ul><li>Test files, with made-up values or the ones you choose</li><li>From your database, with a visual mapping</li><li>Every XML validated, saved to your workspace or in a .zip</li></ul></div>
+        </article>
+        <article class="tview" role="tabpanel" id="tp-val" aria-labelledby="tab-val" hidden>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span>XSD Easy &middot; XML Validator</span></div><img class="zoomable" src="/img/val-en.webp" alt="Screenshot of XML Validator in XSD Easy" width="1400" height="875" loading="lazy" decoding="async"></div>
+          <div class="tdesc"><h3>XML Validator</h3><p>Check whether your XML files follow their XSD, and see where and why they fail.</p><ul><li>One or many XML files at once, in a .zip or the whole workspace folder</li><li>Each error marked on its line and explained</li><li>Also inside SOAP envelopes</li></ul></div>
+        </article>
+        <article class="tview" role="tabpanel" id="tp-jaxb" aria-labelledby="tab-jaxb" hidden>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i><span>XSD Easy &middot; JAXB Generator</span></div><img class="zoomable" src="/img/jaxb-en.webp" alt="Screenshot of JAXB Generator in XSD Easy" width="1400" height="875" loading="lazy" decoding="async"></div>
+          <div class="tdesc"><h3>JAXB Generator</h3><p>Generate the Java classes of your XSD without fighting the command line.</p><ul><li>Choose the Java package of each XSD</li><li>The JAXB setup is prepared for you</li><li>The classes, generated with your own JDK and saved in the workspace</li></ul></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block" aria-labelledby="h-feat">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">Made for everyday work</span><h2 id="h-feat">Everything around it</h2></div>
+    <div class="feats">
+      <div class="feat"><span class="n">local</span><h3>Everything on your computer</h3><p>Your XSD, your data and what you generate never leave your computer. No accounts, no servers.</p></div>
+      <div class="feat"><span class="n">workspace/</span><h3>One workspace per project</h3><p>A folder saves your XSD, designs, mappings, XML and Java classes on its own. Ctrl+Z to undo, and you pick up where you left off.</p></div>
+      <div class="feat"><span class="n">SQL Server &#xb7; Oracle</span><h3>Your database</h3><p>SQL, types and queries are written for SQL Server or Oracle, with one click.</p></div>
+      <div class="feat"><span class="n">.excalidraw</span><h3>Diagrams for Excalidraw</h3><p>Take the XSD or the table model to Excalidraw to document or present it.</p></div>
+      <div class="feat"><span class="n">ES &#xb7; EN</span><h3>Spanish and English</h3><p>The app, and the SQL and XML it generates, in the language you choose.</p></div>
+      <div class="feat"><span class="n">&#x2600; &#x263e; 80&#x2013;150 %</span><h3>Your way</h3><p>Light and dark themes, scaling for the whole app and a window of its own for each viewer.</p></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="viewer" aria-labelledby="h-viewer">
+  <div class="wrap">
+    <div class="viewer">
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>pedido_demo.xsd &middot; XSD Easy Viewer</span></div><img class="zoomable" src="/img/viewer_dark-en.webp" alt="XSD Easy Viewer in a dark theme showing the diagram of an XSD" width="1400" height="875" loading="lazy" decoding="async"></div>
+      <div><div class="sec-head"><span class="k">XSD Easy Viewer</span><h2 id="h-viewer">Just for viewing</h2><p>A separate, lighter app for anyone who only needs to look at schemas. Double-click a .xsd or .wsdl and each file opens in its own window.</p></div><ul><li>Diagram and tree view, with the detail of every field.</li><li>Operations and messages of WSDL files.</li><li>Schema summary you can export to PDF and HTML.</li><li>XML validation against the open schema.</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="block" id="descargar" aria-labelledby="h-dl">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">Download &#xb7; version 1.4.1</span><h2 id="h-dl">Choose your XSD Easy</h2><p>Free for personal and professional use. The installer integrates with Windows; the portable version is a single file that runs without installing anything.</p></div>
+    <div class="dl">
+      <article class="prod" aria-label="XSD Easy"><div class="who"><h3 class="name"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0e6a72"/><path d="M11 9.5 5.5 16 11 22.5M21 9.5 26.5 16 21 22.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.2 7.5 13.8 24.5" stroke="#f2b705" stroke-width="2.6" stroke-linecap="round"/></svg>XSD Easy</h3><p>All seven tools: diagrams, comparer, table designer, generators and validator.</p><span class="ver">v1.4.1 &middot; Windows x64</span></div><div class="choice" aria-hidden="true"><span><svg viewBox="0 0 18 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 7h5l7-5M6 7l7 5"/><circle cx="15" cy="2" r="1.8" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>choose one</span></div><div class="opts"><div class="opt"><h3>Installer</h3><p>Setup wizard, shortcuts and &quot;Open with&#x2026;&quot; for .xsd files.</p><span class="file">XSD-Easy-1.4.1-Setup.exe</span><a class="btn" href="https://downloads.xsd-easy.com/XSD-Easy-1.4.1-Setup.exe" rel="nofollow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7.5 17h5M10 13.5V17"/></svg><span>Download</span><span class="os">Windows</span></a></div><div class="opt"><h3>Portable</h3><p>A single .exe: copy it anywhere and run it, nothing to install.</p><span class="file">XSD-Easy-1.4.1-Portable.exe</span><a class="btn" href="https://downloads.xsd-easy.com/XSD-Easy-1.4.1-Portable.exe" rel="nofollow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7.5 17h5M10 13.5V17"/></svg><span>Download</span><span class="os">Windows</span></a></div></div></article>
+      <article class="prod" aria-label="XSD Easy Viewer"><div class="who"><h3 class="name"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0e6a72"/><path d="M11 9.5 5.5 16 11 22.5M21 9.5 26.5 16 21 22.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.2 7.5 13.8 24.5" stroke="#f2b705" stroke-width="2.6" stroke-linecap="round"/></svg>XSD Easy Viewer</h3><p>Only the XSD and WSDL viewer, lighter. Opens each file in its own window.</p><span class="ver">v1.4.1 &middot; Windows x64</span></div><div class="choice" aria-hidden="true"><span><svg viewBox="0 0 18 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 7h5l7-5M6 7l7 5"/><circle cx="15" cy="2" r="1.8" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.8" fill="currentColor" stroke="none"/></svg>choose one</span></div><div class="opts"><div class="opt"><h3>Installer</h3><p>Setup wizard, shortcuts and &quot;Open with&#x2026;&quot; for .xsd files.</p><span class="file">XSD-Easy-Viewer-1.4.1-Setup.exe</span><a class="btn" href="https://downloads.xsd-easy.com/XSD-Easy-Viewer-1.4.1-Setup.exe" rel="nofollow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7.5 17h5M10 13.5V17"/></svg><span>Download</span><span class="os">Windows</span></a></div><div class="opt"><h3>Portable</h3><p>A single .exe: copy it anywhere and run it, nothing to install.</p><span class="file">XSD-Easy-Viewer-1.4.1-Portable.exe</span><a class="btn" href="https://downloads.xsd-easy.com/XSD-Easy-Viewer-1.4.1-Portable.exe" rel="nofollow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7.5 17h5M10 13.5V17"/></svg><span>Download</span><span class="os">Windows</span></a></div></div></article>
+    </div>
+    <p class="req"><span><b>System:</b> Windows 10 or 11, 64-bit</span><span><b>License:</b> free (<a href="/en/license/">read the license</a>)</span><span><b>JAXB Generator:</b> needs your own JDK or JAXB</span></p>
+  </div>
+</section>
+<section class="block" id="preguntas" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="k">FAQ</span><h2 id="h-faq">Common questions</h2></div>
+    <div class="faq">
+      <details><summary><h3>What is XSD Easy?</h3></summary><p>A free desktop application for Windows with seven tools to work with XSD schemas: view them as a diagram, compare them, turn them into SQL tables, generate and validate XML, and create Java classes with JAXB.</p></details>
+      <details><summary><h3>Is it free?</h3></summary><p>Yes. XSD Easy and XSD Easy Viewer are free for personal and professional use, including inside companies. The terms are in the license agreement.</p></details>
+      <details><summary><h3>Are my files uploaded to any server?</h3></summary><p>No. Your XSD, your data and everything you generate are processed on your computer. The app needs no account and no connection to work.</p></details>
+      <details><summary><h3>How do I turn an XSD into SQL tables?</h3></summary><p>With the ER Designer: load the XSD, choose a few simple rules, adjust the design if you want and download the CREATE TABLE statements for SQL Server or Oracle.</p></details>
+      <details><summary><h3>Can I generate test XML from an XSD?</h3></summary><p>Yes. The XML Generator creates one or many XML files that follow the XSD, with made-up values or the ones you set, and also from the data of your database. Every XML is validated before you download it.</p></details>
+      <details><summary><h3>Where is my work saved?</h3></summary><p>In a workspace: a regular folder on your computer with your XSD, the SQL, designs, mappings, XML and generated Java classes. Every change is saved automatically, you can have one per project and open recent ones when the app starts.</p></details>
+      <details><summary><h3>What is the difference between the installer and the portable version?</h3></summary><p>The installer integrates with Windows: shortcuts, uninstall and &quot;Open with&#x2026;&quot; for .xsd files. The portable version is a single .exe you run from any folder or USB stick, with nothing to install.</p></details>
+      <details><summary><h3>What do I need to generate Java classes?</h3></summary><p>A JDK or a JAXB installation that includes XJC. XSD Easy prepares the bindings.xjb and runs XJC for you.</p></details>
+      <details><summary><h3>Does it run on Mac or Linux?</h3></summary><p>For now only on Windows 10 and 11, 64-bit.</p></details>
+    </div>
+  </div>
+</section>
+<section class="block" id="contribuir" aria-labelledby="h-kofi">
+  <div class="wrap">
+    <div class="kofi"><div class="sec-head"><span class="k">Contribute</span><h2 id="h-kofi">Does it save you time?</h2><p>XSD Easy is free and will stay free. If you find it useful and want to support its development, you can buy me a coffee on Ko-fi.</p></div><div class="kofi-cta"><a class="btn primary" href="https://ko-fi.com/mikelpires" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5h10v4.5a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M13.5 9h1.5a2 2 0 0 1 0 4h-1.6"/><path d="M7 2.5c-.6.9.6 1.6 0 2.5M10 2.5c-.6.9.6 1.6 0 2.5"/></svg><span>Buy me a coffee</span></a><span class="mono kofi-url">Ko-fi.com/mikelpires</span></div></div>
+  </div>
+</section>
+</main>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged screenshot"><button class="x" type="button" id="lbx">Close</button><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="XSD Easy"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#0e6a72"/><path d="M11 9.5 5.5 16 11 22.5M21 9.5 26.5 16 21 22.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.2 7.5 13.8 24.5" stroke="#f2b705" stroke-width="2.6" stroke-linecap="round"/></svg><span>xsd</span><span class="tag">EASY</span></a>
+    <span>&copy; 2026 Mikel Pires Go&#xf1;i</span>
+    <nav class="legal" aria-label="Legal"><a href="/en/legal-notice/">Legal notice</a><a href="/en/privacy/">Privacy</a><a href="/en/license/">License</a><a href="mailto:contacto@xsd-easy.com">contacto@xsd-easy.com</a></nav>
+  </div>
+</footer>
+<script src="/site.js?v=1.4.1" defer></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "xsd-easy-viewer",
+  "productName": "XSD Easy Viewer",
+  "version": "1.4.1",
+  "description": "XSD Easy Viewer",
+  "author": "Mikel Pires Goni <>",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "strip": "node strip.js",
+    "prestart": "node strip.js",
+    "start": "electron .",
+    "prebuild": "node strip.js",
+    "build": "electron-builder --win portable nsis"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "SEE LICENSE IN EULA.txt"
+}

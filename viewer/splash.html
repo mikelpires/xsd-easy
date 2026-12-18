@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>XSD Easy</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; -webkit-user-select: none; user-select: none; cursor: default; }
+body { display: grid; place-items: center; -webkit-app-region: drag; }
+.xe-ldr-svg { width: 440px; height: 112px; display: block; }
+.xe-ldr-t { font-family: "IBM Plex Mono", Consolas, "Cascadia Mono", "Courier New", monospace; }
+</style>
+</head>
+<body>
+<div id="a"></div>
+<script>
+/* Loading animation: the logo opens (< and > go apart), its slash stands up as a caret and types "Cargando..."; then
+   it closes back into the logo. Plain SVG drawn frame by frame (no images, no libraries). XeLoader.make(host, label,
+   opts) puts it in host and returns { stop, finish }. */
+var XeLoader = (function () {
+  "use strict";
+  /* The word in the language of the app (chosen in its settings, kept in this same storage) or of the system */
+  var LANG = (function () { var l = null; try { l = localStorage.getItem("xsdeasy.idioma"); } catch (e) { l = null; } return String(l || navigator.language || "es").slice(0, 2).toLowerCase(); })();
+  var WORDS = { es: "Cargando", en: "Loading" };
+  var NS = "http://www.w3.org/2000/svg", W = 440, H = 112, S = H / 32, TEXT = WORDS[LANG] || WORDS.en;
+  var TEAL = "#0e6a72", GOLD = "#f5c542";
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function mk(tag, at, parent) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+  /* The timeline in three pieces: [duration in ms, state or function of the fraction of that piece].
+     INTRO: the logo opens and types "Cargando"; ROUND: one round of the dots; OUTRO: erases and closes into the logo */
+  function st(o, typed, dots, caret, rot) { return { o: o, typed: typed, dots: dots, caret: caret, rot: rot }; }
+  function hold(list, ms, s) { list.push([ms, function () { return s; }]); }
+  var INTRO = [], ROUND = [], OUTRO = [];
+  hold(INTRO, 720, st(0, 0, 0, true, 0));
+  INTRO.push([560, function (f) { return st(f, 0, 0, true, f); }]);
+  for (var c = 1; c <= TEXT.length; c++) hold(INTRO, 80, st(1, c, 0, true, 1));
+  hold(ROUND, 200, st(1, TEXT.length, 1, true, 1)); hold(ROUND, 200, st(1, TEXT.length, 2, true, 1)); hold(ROUND, 200, st(1, TEXT.length, 3, true, 1));
+  hold(ROUND, 200, st(1, TEXT.length, 3, false, 1)); hold(ROUND, 160, st(1, TEXT.length, 0, true, 1));
+  for (var e = TEXT.length; e >= 0; e--) hold(OUTRO, 40, st(1, e, 0, true, 1));
+  OUTRO.push([560, function (f) { return st(1 - f, 0, 0, true, 1 - f); }]);
+  hold(OUTRO, 400, st(0, 0, 0, true, 0));
+  function len(list) { return list.reduce(function (a, p) { return a + p[0]; }, 0); }
+  var T_IN = len(INTRO), T_ROUND = len(ROUND), T_OUT = len(OUTRO), ROUNDS = 3;
+  var TOTAL = T_IN + ROUNDS * T_ROUND + T_OUT;
+  function pick(list, ms) {
+    for (var i = 0; i < list.length; i++) { if (ms < list[i][0]) return list[i][1](ms / list[i][0]); ms -= list[i][0]; }
+    return list[list.length - 1][1](1);
+  }
+  /* State at ms with "rounds" rounds of dots (Infinity: the dots go on until told to finish) */
+  function stateAt(ms, rounds) {
+    if (ms < T_IN) return pick(INTRO, ms);
+    ms -= T_IN;
+    if (ms < rounds * T_ROUND) return pick(ROUND, ms % T_ROUND);
+    ms -= rounds * T_ROUND;
+    return pick(OUTRO, Math.min(ms, T_OUT - 1));
+  }
+  function at(ms) { return stateAt(ms % TOTAL, ROUNDS); }
+  var reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (x) { reduce = false; }
+
+  /* opts.until: the dots go on until finish() is called; then the round in course ends, the logo closes and the
+     promise finish() returned resolves (at least one round of dots is always shown) */
+  function make(host, label, opts) {
+    opts = opts || {};
+    var svg = mk("svg", { viewBox: "0 0 " + W + " " + H, "class": "xe-ldr-svg", role: "img", "aria-label": label || "Cargando" });
+    var box = mk("rect", { y: 0, height: H, fill: TEAL }, svg);
+    var chev = { fill: "none", stroke: "#ffffff", "stroke-width": (2.6 * S).toFixed(2), "stroke-linecap": "round", "stroke-linejoin": "round" };
+    var left = mk("polyline", chev, svg), right = mk("polyline", chev, svg);
+    var txt = mk("text", { y: H / 2, "dominant-baseline": "central", fill: "#ffffff", "font-size": 34, "font-weight": 700, "class": "xe-ldr-t" }, svg);
+    var word = mk("tspan", {}, txt), dots = mk("tspan", { fill: GOLD }, txt);
+    var caret = mk("line", { stroke: GOLD, "stroke-linecap": "round" }, svg);
+    host.appendChild(svg);
+    /* Width of the whole text (monospaced font: one width per character) */
+    var tw = 0;
+    function measure() {
+      word.textContent = TEXT + "..."; dots.textContent = "";
+      try { tw = txt.getComputedTextLength(); } catch (x) { tw = 0; }
+      if (!tw) tw = 34 * 0.6 * (TEXT.length + 3);
+    }
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (alive) measure(); });
+    var cw = function () { return tw / (TEXT.length + 3); };
+    function draw(s) {
+      var k = ease(s.o), bw = lerp(H, W, k), x0 = (W - bw) / 2, rad = lerp(8 * S, 26, k);
+      box.setAttribute("x", x0.toFixed(2)); box.setAttribute("width", bw.toFixed(2)); box.setAttribute("rx", rad.toFixed(2));
+      var cy = H / 2, ch = 6.5 * S, w5 = 5.5 * S, lx = x0 + lerp(w5, 22, k), rx = x0 + bw - lerp(w5, 22, k);
+      left.setAttribute("points", [lx + w5, cy - ch, lx, cy, lx + w5, cy + ch].map(function (n) { return n.toFixed(2); }).join(" "));
+      right.setAttribute("points", [rx - w5, cy - ch, rx, cy, rx - w5, cy + ch].map(function (n) { return n.toFixed(2); }).join(" "));
+      var tx = W / 2 - tw / 2;
+      txt.setAttribute("x", tx.toFixed(2));
+      word.textContent = TEXT.slice(0, s.typed);
+      dots.textContent = new Array(s.dots + 1).join(".");
+      var adv = cw() * (s.typed + s.dots);
+      var cx = s.typed || s.dots ? lerp(W / 2, tx + adv + 4, k) : lerp(W / 2, tx + 2, k);
+      var q = ease(s.rot), ang = lerp(Math.atan2(18.4 - 13.6, 24.2 - 7.8), 0, q), half = lerp(8.2 * S, 15, q);
+      var dx = Math.sin(ang) * half, dy = Math.cos(ang) * half;
+      caret.setAttribute("x1", (cx + dx).toFixed(2)); caret.setAttribute("y1", (cy - dy).toFixed(2));
+      caret.setAttribute("x2", (cx - dx).toFixed(2)); caret.setAttribute("y2", (cy + dy).toFixed(2));
+      caret.setAttribute("stroke-width", lerp(2.6 * S, 4.5, q).toFixed(2));
+      caret.style.visibility = s.caret ? "visible" : "hidden";
+    }
+    var alive = true, t0 = null, raf = null, rounds = Infinity, done = null, endAt = 0, last = 0;
+    function tick(now) {
+      if (!alive) return;
+      if (t0 == null) t0 = now;
+      last = now - t0;
+      if (!opts.until) draw(at(last));
+      else {
+        draw(stateAt(last, rounds));
+        if (done && last >= endAt) { var d = done; done = null; d(); }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function finish() {
+      if (!opts.until || reduce) return Promise.resolve();
+      if (rounds !== Infinity) return new Promise(function (r) { var o = done; done = function () { if (o) o(); r(); }; });
+      /* the round in course ends; at least one */
+      rounds = Math.max(1, Math.ceil(Math.max(0, last - T_IN) / T_ROUND));
+      endAt = T_IN + rounds * T_ROUND + T_OUT;
+      return new Promise(function (r) { done = r; });
+    }
+    if (reduce) draw(st(1, TEXT.length, 3, true, 1));
+    else raf = requestAnimationFrame(tick);
+    return { el: svg, finish: finish, stop: function () { alive = false; if (raf) cancelAnimationFrame(raf); if (svg.parentNode) svg.parentNode.removeChild(svg); } };
+  }
+  return { make: make, INTRO: T_IN, ROUND: T_ROUND, OUTRO: T_OUT };
+})();
+/* The dots go on until the app is ready; then main.js closes this window at once */
+var XE = XeLoader.make(document.getElementById("a"), "Cargando XSD Easy", { until: true });
+window.xeFinish = function () { return XE.finish(); };
+</script>
+</body>
+</html>
