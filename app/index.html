@@ -2168,14 +2168,6 @@ var XeI18n = (function () {
 "Workspace cerrado. Sus archivos siguen en la carpeta.": "Workspace closed. Its files are still in the folder.",
 "Workspace creado: {0}. Lo que ten\u00edas en pantalla se ha guardado en \u00e9l.": "Workspace created: {0}. What you had on screen has been saved in it.",
 "XJC crea las clases Java a partir de los XSD del paso 1 y del bindings.xjb del paso 2.": "XJC creates the Java classes from the XSD files of step 1 and the bindings.xjb of step 2.",
-"Clases serializables, que implementan java.io.Serializable (se a\u00f1ade": "Serializable classes, implementing java.io.Serializable (adds",
-"al bindings.xjb)": "to the bindings.xjb)",
-"XJC crea las clases Java a partir de los XSD del paso 1 y del bindings.xjb, que se hace con los paquetes del paso 2 y las opciones de aqu\u00ed.": "XJC creates the Java classes from the XSD files of step 1 and the bindings.xjb, made from the packages of step 2 and the options here.",
-"Sin paquetes: XJC pondr\u00e1 los suyos.": "No packages: XJC will put its own.",
-"El bindings.xjb est\u00e1 editado a mano: a\u00f1ade o quita en \u00e9l el <jxb:serializable>, o vuelve al generado.": "The bindings.xjb is edited by hand: add or remove the <jxb:serializable> in it, or go back to the generated one.",
-"Las opciones": "The options",
-"Elige c\u00f3mo salen las clases: en UTF-8, sin el comentario con la fecha o <b>serializables<\/b>. Puedes a\u00f1adir otros par\u00e1metros de XJC.": "Choose how the classes come out: in UTF-8, without the comment with the date or <b>serializable<\/b>. You can add other XJC parameters.",
-"Con los paquetes y las opciones se prepara el <b>bindings.xjb<\/b> que lee XJC. Puedes verlo, copiarlo, descargarlo o editarlo a mano.": "With the packages and the options the <b>bindings.xjb<\/b> that XJC reads is prepared. You can view it, copy it, download it or edit it by hand.",
 "XJC ha fallado{0}{1}": "XJC failed{~0}{~1}",
 "XJC ha terminado sin generar clases": "XJC finished without generating classes",
 "XJC necesita Java: comprueba que la variable JAVA_HOME apunta a una JDK (o usa el xjc.exe de una JDK 8).": "XJC needs Java: check that the JAVA_HOME variable points to a JDK (or use the xjc.exe of a JDK 8).",
@@ -3787,7 +3779,6 @@ html:not(.has-desktop) .jx-desk, html.has-desktop .jx-web, .jx-desk[hidden] { di
 .jx-opts { gap: 6px; }
 .jx-opts .check { align-items: flex-start; }
 .jx-opts .check input { margin-top: 3px; }
-.jx-opts .check.dis { opacity: .55; cursor: not-allowed; }
 .jx-otl { margin-top: 4px; }
 .jx-opts input[type="text"] { font-family: var(--font-mono); font-size: 13.5px; max-width: 520px; }
 .jx-cmd { display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
@@ -6104,11 +6095,26 @@ var AppLoader = (function () {
     </div>
     <p class="hint">Un paquete son nombres en min&uacute;scula separados por puntos, por ejemplo <code>com.empresa.proyecto.modelo</code>. Si lo dejas vac&iacute;o, XJC usa el que saca del espacio de nombres (el que se ve en gris). Los XSD con el mismo espacio de nombres van siempre al mismo paquete.</p>
     <div class="warn" id="jxPkgWarn" hidden></div>
+    <details class="jx-xjb" id="jxXjbBox">
+      <summary>Ver o editar el bindings.xjb <span class="jx-xjbtag" id="jxXjbTag" hidden>editado a mano</span></summary>
+      <div class="jx-xjbin">
+        <div class="actions">
+          <button class="btn ghost" type="button" id="jxXjbEdit">Editar</button>
+          <button class="btn ghost" type="button" id="jxXjbCopy">Copiar</button>
+          <button class="btn ghost" type="button" id="jxXjbDl">Descargar bindings.xjb</button>
+          <button class="xbtn" type="button" id="jxXjbReset" hidden>Volver al generado</button>
+        </div>
+        <p class="jx-xjbnote" id="jxXjbNote" hidden>Editado a mano: se usa tal cual al generar. Los paquetes de la tabla ya no lo cambian; con <b>Volver al generado</b> se rehace desde ellos.</p>
+        <div class="warn" id="jxXjbWarn" hidden></div>
+        <textarea class="dsql jx-xjbta" id="jxXjbText" spellcheck="false" autocomplete="off" aria-label="bindings.xjb editable" hidden></textarea>
+        <div class="dpre xcode" id="jxXjb" tabindex="0" role="region" aria-label="bindings.xjb"></div>
+      </div>
+    </details>
     <p class="status" id="jxPkgStatus" role="status" aria-live="polite"></p>
   </section>
 
   <section class="panel" id="jxRunPanel" aria-labelledby="jxrun-title" hidden>
-    <header class="phead"><span class="step" id="stepJxRun">3</span><div><h2 id="jxrun-title">Generar con XJC</h2><p class="psub">XJC crea las clases Java a partir de los XSD del paso 1 y del bindings.xjb, que se hace con los paquetes del paso 2 y las opciones de aqu&iacute;.</p></div></header>
+    <header class="phead"><span class="step" id="stepJxRun">3</span><div><h2 id="jxrun-title">Generar con XJC</h2><p class="psub">XJC crea las clases Java a partir de los XSD del paso 1 y del bindings.xjb del paso 2.</p></div></header>
     <div class="field">
       <label for="jxExe">Ruta de xjc.exe</label>
       <div class="jx-exe">
@@ -6125,25 +6131,9 @@ var AppLoader = (function () {
       <span class="opt-q">Opciones</span>
       <label class="check"><input type="checkbox" id="jxUtf8" checked> Clases en UTF-8, para que las tildes de la documentaci&oacute;n del XSD salgan bien (<code>-encoding UTF-8</code>)</label>
       <label class="check"><input type="checkbox" id="jxNoHeader"> Sin el comentario con la fecha al principio de cada clase (<code>-no-header</code>)</label>
-      <label class="check" id="jxSerialRow"><input type="checkbox" id="jxSerial"> Clases serializables, que implementan java.io.Serializable (se a&ntilde;ade <code>&lt;jxb:serializable&gt;</code> al bindings.xjb)</label>
       <label for="jxOther" class="jx-otl">Otros par&aacute;metros de XJC <span class="hint">(opcional)</span></label>
       <input type="text" id="jxOther" spellcheck="false" autocomplete="off" placeholder="por ejemplo: -npa -mark-generated">
     </div>
-    <details class="jx-xjb" id="jxXjbBox">
-      <summary>Ver o editar el bindings.xjb <span class="jx-xjbtag" id="jxXjbTag" hidden>editado a mano</span></summary>
-      <div class="jx-xjbin">
-        <div class="actions">
-          <button class="btn ghost" type="button" id="jxXjbEdit">Editar</button>
-          <button class="btn ghost" type="button" id="jxXjbCopy">Copiar</button>
-          <button class="btn ghost" type="button" id="jxXjbDl">Descargar bindings.xjb</button>
-          <button class="xbtn" type="button" id="jxXjbReset" hidden>Volver al generado</button>
-        </div>
-        <p class="jx-xjbnote" id="jxXjbNote" hidden>Editado a mano: se usa tal cual al generar. Los paquetes de la tabla ya no lo cambian; con <b>Volver al generado</b> se rehace desde ellos.</p>
-        <div class="warn" id="jxXjbWarn" hidden></div>
-        <textarea class="dsql jx-xjbta" id="jxXjbText" spellcheck="false" autocomplete="off" aria-label="bindings.xjb editable" hidden></textarea>
-        <div class="dpre xcode" id="jxXjb" tabindex="0" role="region" aria-label="bindings.xjb"></div>
-      </div>
-    </details>
     <div class="field">
       <span class="label">Comando</span>
       <div class="jx-cmd"><code id="jxCmd"></code><button class="btn ghost" type="button" id="jxCmdCopy">Copiar</button></div>
@@ -18911,7 +18901,7 @@ XsdViewer.make({ p: "xv", primary: true });
   var ui = {
     rows: $("jxRows"), warn: $("jxPkgWarn"), xjb: $("jxXjb"), xjbBox: $("jxXjbBox"), xjbEdit: $("jxXjbEdit"), xjbReset: $("jxXjbReset"), xjbText: $("jxXjbText"), xjbNote: $("jxXjbNote"), xjbTag: $("jxXjbTag"), xjbWarn: $("jxXjbWarn"), xjbCopy: $("jxXjbCopy"), xjbDl: $("jxXjbDl"), pkgSt: $("jxPkgStatus"),
     exe: $("jxExe"), browse: $("jxBrowse"), find: $("jxFind"), check: $("jxCheck"), cands: $("jxCands"), exeSt: $("jxExeStatus"),
-    utf8: $("jxUtf8"), noHeader: $("jxNoHeader"), serial: $("jxSerial"), serialRow: $("jxSerialRow"), other: $("jxOther"), cmd: $("jxCmd"), cmdCopy: $("jxCmdCopy"),
+    utf8: $("jxUtf8"), noHeader: $("jxNoHeader"), other: $("jxOther"), cmd: $("jxCmd"), cmdCopy: $("jxCmdCopy"),
     name: $("jxName"), gen: $("jxGen"), openDir: $("jxOpenDir"), exp: $("jxExport"), zip: $("jxZip"), noWs: $("jxNoWs"),
     confirm: $("jxConfirm"), confirmT: $("jxConfirmT"), confirmGo: $("jxConfirmGo"), confirmNo: $("jxConfirmNo"),
     st: $("jxStatus"), help: $("jxHelp"), res: $("jxRes"), openOut: $("jxOpenOut"), log: $("jxLog"), logBox: $("jxLogBox")
@@ -18919,7 +18909,7 @@ XsdViewer.make({ p: "xv", primary: true });
   if (!ui.rows) return;
 
   /* State kept with the workspace (jaxb.json): package of each XSD, JAXB flavour and xjc options */
-  var S = { pkgs: {}, fmt: "javax", utf8: true, noHeader: false, serial: false, other: "", custom: null };
+  var S = { pkgs: {}, fmt: "javax", utf8: true, noHeader: false, other: "", custom: null };
   var R = { busy: false, last: null, lastOk: false, version: null, pendingDir: null };
   var files = [], groups = [], nsCache = {};
 
@@ -19010,13 +19000,11 @@ XsdViewer.make({ p: "xv", primary: true });
   }
   function generated() {
     var used = groups.filter(function (g) { var p = pkgOf(g.lead); return p && !pkgProblem(p); });
-    if (!used.length && !S.serial) return null;
+    if (!used.length) return null;
     var jak = S.fmt === "jakarta";
     var out = ['<jxb:bindings version="' + (jak ? "3.0" : "2.1") + '"',
       '    xmlns:jxb="' + (jak ? "https://jakarta.ee/xml/ns/jaxb" : "http://java.sun.com/xml/ns/jaxb") + '"',
       '    xmlns:xs="http://www.w3.org/2001/XMLSchema">', ""];
-    /* Serializable classes: one globalBindings for every schema */
-    if (S.serial) out.push("  <jxb:globalBindings>", '    <jxb:serializable uid="1"/>', "  </jxb:globalBindings>", "");
     used.forEach(function (g) {
       out.push('  <jxb:bindings schemaLocation="' + esc(g.lead) + '" node="/xs:schema">',
         "    <jxb:schemaBindings>",
@@ -19117,7 +19105,6 @@ XsdViewer.make({ p: "xv", primary: true });
     } else ui.warn.hidden = true;
     if (!files.length) status(ui.pkgSt, "");
     else if (!b) status(ui.pkgSt, "Sin paquetes: no hace falta bindings.xjb, XJC pondr\u00e1 los suyos.");
-    else if (!withPkg && !bad.length) status(ui.pkgSt, "Sin paquetes: XJC pondr\u00e1 los suyos.");
     else status(ui.pkgSt, withPkg + " de " + groups.length + (groups.length === 1 ? " XSD" : " XSD") + " con paquete" + (bad.length ? " (los que tienen errores no se usan)." : "."), bad.length ? "" : "ok");
     var xjbText = b || "<!-- Sin paquetes: no hace falta bindings.xjb -->\n", hand = S.custom != null;
     ui.xjb.hidden = hand; ui.xjbText.hidden = !hand;
@@ -19129,11 +19116,6 @@ XsdViewer.make({ p: "xv", primary: true });
     ui.xjbCopy.disabled = ui.xjbDl.disabled = !b;
     if (document.activeElement !== ui.utf8) ui.utf8.checked = S.utf8;
     if (document.activeElement !== ui.noHeader) ui.noHeader.checked = S.noHeader;
-    if (document.activeElement !== ui.serial) ui.serial.checked = S.serial;
-    /* Edited by hand, the bindings.xjb is used as it is: the option does not touch it */
-    ui.serial.disabled = hand;
-    ui.serialRow.classList.toggle("dis", hand);
-    ui.serialRow.title = hand ? "El bindings.xjb est\u00e1 editado a mano: a\u00f1ade o quita en \u00e9l el <jxb:serializable>, o vuelve al generado." : "";
     if (document.activeElement !== ui.other) ui.other.value = S.other || "";
     if (!ui.name.value) ui.name.placeholder = genName();
     ui.cmd.textContent = files.length ? command(destShown()) : "Carga los XSD en el paso 1.";
@@ -19184,7 +19166,6 @@ XsdViewer.make({ p: "xv", primary: true });
     renderAll(); changed();
   });
   ui.noHeader.addEventListener("change", function () { S.noHeader = ui.noHeader.checked; renderAll(); changed(); });
-  ui.serial.addEventListener("change", function () { S.serial = ui.serial.checked; renderAll(); changed(); });
   ui.other.addEventListener("input", function () { S.other = ui.other.value; renderAll(); changed(); });
   ui.name.addEventListener("input", renderAll);
 
@@ -19202,7 +19183,7 @@ XsdViewer.make({ p: "xv", primary: true });
     }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
   }
-  ui.xjbCopy.addEventListener("click", function () { var b = bindings(); if (b) copy(b, ui.st, "bindings.xjb"); });
+  ui.xjbCopy.addEventListener("click", function () { var b = bindings(); if (b) copy(b, ui.pkgSt, "bindings.xjb"); });
   ui.cmdCopy.addEventListener("click", function () { copy(ui.cmd.textContent, ui.st, "Comando"); });
   function download(name, data, el) {
     var dl = api().downloads();
@@ -19210,7 +19191,7 @@ XsdViewer.make({ p: "xv", primary: true });
     var p = dl.local ? dl.save({ filename: name, data: data }) : dl.save({ filename: name.replace(/\.[^.]+$/, "") + ".zip", data: Sql2Xml.zip([{ name: name, data: data }]) });
     p.then(function (r) { status(el, "Guardado: " + (r && r.path ? r.path : name), "ok"); }, function (e) { if (!(e && e.code === "declined")) status(el, "No se ha podido descargar.", "err"); });
   }
-  ui.xjbDl.addEventListener("click", function () { var b = bindings(); if (b) download("bindings.xjb", b, ui.st); });
+  ui.xjbDl.addEventListener("click", function () { var b = bindings(); if (b) download("bindings.xjb", b, ui.pkgSt); });
   /* Web version: the XSD, bindings.xjb and a generar.bat with the command, ready to run on Windows */
   ui.zip.addEventListener("click", function () {
     readFiles();
@@ -19367,7 +19348,7 @@ XsdViewer.make({ p: "xv", primary: true });
   function get() {
     var p = {};
     Object.keys(S.pkgs).sort().forEach(function (k) { if (S.pkgs[k]) p[k] = S.pkgs[k]; });
-    var o = { paquetes: p, jaxb: S.fmt, utf8: S.utf8, sinCabecera: S.noHeader, serializable: S.serial, otros: S.other || "" };
+    var o = { paquetes: p, jaxb: S.fmt, utf8: S.utf8, sinCabecera: S.noHeader, otros: S.other || "" };
     if (S.custom != null) o.xjb = S.custom;
     return o;
   }
@@ -19377,7 +19358,6 @@ XsdViewer.make({ p: "xv", primary: true });
     S.fmt = o.jaxb === "jakarta" ? "jakarta" : "javax";
     S.utf8 = o.utf8 !== false;
     S.noHeader = !!o.sinCabecera;
-    S.serial = !!o.serializable;
     S.other = o.otros || "";
     S.custom = typeof o.xjb === "string" ? o.xjb : null;
     rowsKey = "";
@@ -22470,13 +22450,11 @@ var ErCanvas = (function () {
         html: "Carga todos los XSD: el principal y los que importa. Usamos <code>pedido_demo.xsd</code>." },
       { t: "#jxTab", before: function () { if (AppBus.jaxb) AppBus.jaxb.setPkg("pedido_demo.xsd", "com.ejemplo.pedidos"); return wait(300); }, title: "Paso 2: el paquete de cada XSD",
         html: "Escribe el paquete Java de cada XSD; lo hemos rellenado por ti. Si lo dejas vac\u00edo, XJC usa el que saca del espacio de nombres." },
-      { t: ".jx-exe", title: "Paso 3: d\u00f3nde est\u00e1 XJC",
-        html: "Indica la ruta de <b>xjc.exe</b>, en la carpeta bin de una JDK. En la aplicaci\u00f3n de escritorio, <b>Buscar en este equipo</b> lo encuentra por ti." },
-      { t: ".jx-opts", title: "Las opciones",
-        html: "Elige c\u00f3mo salen las clases: en UTF-8, sin el comentario con la fecha o <b>serializables</b>. Puedes a\u00f1adir otros par\u00e1metros de XJC." },
       { t: "#jxXjbBox", before: function () { var d = $("jxXjbBox"); if (d) d.open = true; return wait(250); }, title: "El bindings.xjb, hecho solo",
-        html: "Con los paquetes y las opciones se prepara el <b>bindings.xjb</b> que lee XJC. Puedes verlo, copiarlo, descargarlo o editarlo a mano." },
-      { t: ".jx-cmd", before: function () { var d = $("jxXjbBox"); if (d) d.open = false; return wait(150); }, title: "El comando",
+        html: "Con los paquetes se prepara el <b>bindings.xjb</b> que lee XJC. Puedes verlo, copiarlo, descargarlo o editarlo a mano." },
+      { t: ".jx-exe", before: function () { var d = $("jxXjbBox"); if (d) d.open = false; return wait(150); }, title: "Paso 3: d\u00f3nde est\u00e1 XJC",
+        html: "Indica la ruta de <b>xjc.exe</b>, en la carpeta bin de una JDK. En la aplicaci\u00f3n de escritorio, <b>Buscar en este equipo</b> lo encuentra por ti." },
+      { t: ".jx-cmd", title: "El comando",
         html: "El mismo comando que escribir\u00edas a mano, por si quieres copiarlo." },
       { t: ".jx-acts", title: "Generar",
         html: "En la aplicaci\u00f3n de escritorio, las clases se generan en la carpeta <b>jaxb/</b> del workspace o donde digas. En la web descargas un .zip con todo y un generar.bat." },
